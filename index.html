@@ -18,11 +18,20 @@
 
         <section class="add-task">
             <input type="text" id="taskInput" placeholder="Escribe una tarea...">
-            <button id="addButton">Añadir</button>
-        </section>
+            <select id="priorityInput">
+             <option value="baja">Baja</option>
+             <option value="media">Media</option>
+             <option value="alta">Alta</option>
+            </select>
+
+           <button id="addButton">Añadir</button>
+           <button id="filterCompleted">Ver completadas</button>
+           <button id="clearCompleted">Eliminar completadas</button>
+           </section>
 
         <section class="task-list">
             <h2>Tareas pendientes</h2>
+            <input type="text" id="searchInput" placeholder="Buscar tareas...">
             <ul id="taskList">
                 <!-- Las tareas aparecerán aquí -->
             </ul>
