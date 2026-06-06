@@ -91,21 +91,48 @@ console.log("ELEMENTOS:", taskInput, addButton, taskList, filterCompleted,
 // 2. Función para pintar las tareas en pantalla
 function renderTasks(lista = tasks) {
   taskList.innerHTML = '';
+const ordenPrioridad = {
+  alta: 1,
+  media: 2,
+  baja: 3
+};
+
+lista = [...lista].sort((a, b) => {
+  const pa = ordenPrioridad[a.priority] || 4;
+  const pb = ordenPrioridad[b.priority] || 4;
+  return pa - pb;
+});  
 
   lista.forEach(task => {
     const li = document.createElement('li');
+
+    // CONTENEDOR IZQUIERDA
+    const content = document.createElement('div');
+    content.className = 'task-content';
+
     const span = document.createElement('span');
-    const deleteBtn = document.createElement('button');
-    const priorityBtn = document.createElement('button');
-    priorityBtn.textContent = 'Prioridad';
-    
-    priorityBtn.addEventListener('click', async () => {
-    const nueva = prompt('baja, media o alta');
-    if (!nueva) return;
-    
-    const { data, error } = await supabaseconnection
+    span.textContent = task.text;
+
+    // PRIORIDAD
+    const nivel = task.priority || 'baja';
+
+    const priority = document.createElement('span');
+    priority.className = `priority ${nivel}`;
+    priority.textContent = nivel.charAt(0).toUpperCase() + nivel.slice(1);
+    priority.addEventListener('click', async () => {
+  const nueva = prompt('Nueva prioridad: baja, media o alta');
+
+if (!nueva) return;
+
+const valor = nueva.toLowerCase().trim();
+
+if (!['baja', 'media', 'alta'].includes(valor)) {
+  alert('Solo puedes poner: baja, media o alta');
+  return;
+}
+  const { data, error } = await supabaseconnection
     .from('tasks')
-    .update({ priority: nueva })
+   .update({ priority: valor })
     .eq('id', task.id)
     .select();
 
@@ -120,32 +147,43 @@ function renderTasks(lista = tasks) {
   renderTasks();
 });
 
-
-    
-
-    span.textContent = task.text + ' (' + (task.priority || 'sin prioridad') + ')';
-
-    if (task.completed) {
-      li.classList.add('completed');
-    }
-
+    // COMPLETAR
     span.addEventListener('click', () => {
       toggleTask(task.id);
     });
 
+    // BORRAR
+    const deleteBtn = document.createElement('button');
     deleteBtn.textContent = '🗑️';
     deleteBtn.className = 'delete-btn';
+
     deleteBtn.addEventListener('click', () => {
       deleteTask(task.id);
     });
 
-    li.appendChild(span);
-    li.appendChild(deleteBtn);
-    li.appendChild(priorityBtn);
-     taskList.appendChild(li);
+    // COMPLETADO
+    if (task.completed) {
+      li.classList.add('completed');
+    }
+
+    // MONTAR
+    // CONTENEDOR DERECHA
+const actions = document.createElement('div');
+actions.className = 'task-actions';
+
+actions.appendChild(priority);
+actions.appendChild(deleteBtn);
+
+// IZQUIERDA
+content.appendChild(span);
+
+// MONTAR
+li.appendChild(content);
+li.appendChild(actions);
+taskList.appendChild(li);
+
   });
 }
-
 
 // 3. Evento del botón "Añadir"
 addButton.addEventListener('click', async () => {

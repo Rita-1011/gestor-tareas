@@ -9,35 +9,44 @@
 
 <body>
 
-    <header>
-        <h1>📝 Rita</h1>
-        	<p> Probando lenguaje de marcado </p>
-    </header>
-
     <main>
 
-        <section class="add-task">
-            <input type="text" id="taskInput" placeholder="Escribe una tarea...">
-            <select id="priorityInput">
-             <option value="baja">Baja</option>
-             <option value="media">Media</option>
-             <option value="alta">Alta</option>
-            </select>
+    <header>
+        <h1>📝 Rita</h1>
+        <p>Probando lenguaje de marcado</p>
+    </header>
+  <main>
 
-           <button id="addButton">Añadir</button>
-           <button id="filterCompleted">Ver completadas</button>
-           <button id="clearCompleted">Eliminar completadas</button>
-           </section>
+    <!-- AÑADIR TAREA -->
+    <section class="add-task">
+        <input type="text" id="taskInput" placeholder="Escribe una tarea...">
+        
+        <select id="priorityInput">
+            <option value="baja">Baja</option>
+            <option value="media">Media</option>
+            <option value="alta">Alta</option>
+        </select>
 
-        <section class="task-list">
-            <h2>Tareas pendientes</h2>
-            <input type="text" id="searchInput" placeholder="Buscar tareas...">
-            <ul id="taskList">
-                <!-- Las tareas aparecerán aquí -->
-            </ul>
-        </section>
+        <button id="addButton">Añadir</button>
+    </section>
 
-    </main>
+    <!-- BOTONES ACCIONES -->
+    <div class="top-actions">
+        <button id="filterCompleted">Ver completadas</button>
+        <button id="clearCompleted">Eliminar completadas</button>
+    </div>
+
+    <!-- LISTA -->
+    <section class="task-list">
+        <h2>Tareas pendientes</h2>
+        <input type="text" id="searchInput" placeholder="Buscar tareas...">
+        
+        <ul id="taskList">
+            <!-- Las tareas aparecerán aquí -->
+        </ul>
+    </section>
+
+</main>
 
     <footer>
         <p>Creado con ayuda de IA 🤖</p>
